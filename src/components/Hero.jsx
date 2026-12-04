@@ -70,10 +70,12 @@ export default function Hero() {
           <span className="tag tag--a">📣 {PROFILE.roles[0]}</span>
           <span className="tag tag--b">🌱 {PROFILE.roles[1]}</span>
         </div>
-        <p className="hero__tagline">{PROFILE.tagline}</p>
+        <p className="hero__headline">{PROFILE.headline}</p>
+        <p className="hero__tagline">{PROFILE.subheadline}</p>
         <div className="hero__cta">
-          <a className="button" href="#work">See my work ↓</a>
-          <a className="button button--ghost" href="#contact">Say hi</a>
+          <a className="button" href="#work">View experience</a>
+          <a className="button button--ghost" href="#events">Events &amp; communities</a>
+          <a className="button button--ghost" href="#contact">Talk to me</a>
         </div>
       </div>
 
@@ -98,8 +100,8 @@ export default function Hero() {
             <div className="pass__kicker">Boarding pass · Nomad class</div>
             <div className="pass__route">
               <div>
-                <strong>DPS</strong>
-                <span>Bali</span>
+                <strong>BLR</strong>
+                <span>Bangalore</span>
               </div>
               <span className="pass__plane">✈</span>
               <div>
@@ -108,8 +110,8 @@ export default function Hero() {
               </div>
               <span className="pass__plane">✈</span>
               <div>
-                <strong>SFO</strong>
-                <span>San Francisco</span>
+                <strong>JFK</strong>
+                <span>New York</span>
               </div>
             </div>
             <div className="pass__meta">
@@ -130,7 +132,7 @@ export default function Hero() {
       <Draggable className="item item--note" delay={0.8}>
         <div className="note">
           <strong>600K+</strong>
-          community members grown organically
+          community members built at Shardeum
           <span className="note__tape" aria-hidden="true" />
         </div>
       </Draggable>
@@ -152,7 +154,7 @@ export default function Hero() {
         </div>
       </Draggable>
 
-      <p className="hero__hint" aria-hidden="true">↖ go on, drag things around</p>
+      <p className="hero__hint" aria-hidden="true">go on, drag things around</p>
       <Dock />
     </header>
   );

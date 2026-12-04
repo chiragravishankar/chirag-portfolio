@@ -1,14 +1,13 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
-import Stat from "./Stat";
-import { PROFILE, FOCUS, STATS, images } from "../data";
+import { PROFILE, FOCUS, images } from "../data";
 import { prefersReducedMotion } from "../hooks";
 
 /* The statement is a list of words plus inline "stickers", lit up as you scroll. */
 const STATEMENT = [
-  "I'm", "Chirag", { sticker: "avatar" }, ",", "a", "marketing", "leader", "who", "scales",
-  "communities", { sticker: "polygon" }, ",", "builds", "brands", { sticker: "rome" }, ",", "and",
-  "drives", "growth", "for", "technology", "companies", { sticker: "shardeum" }, ".",
+  "I'm", "Chirag", { sticker: "avatar" }, ",", "and", "I", "work", "where", "deep", "technology", "meets",
+  "go-to-market", ":", "communities", { sticker: "shardeum" }, ",", "founder", "programs", { sticker: "polygon" }, ",",
+  "launches", { sticker: "rome" }, ",", "and", "now", "a", "company", "of", "my", "own", ".",
 ];
 
 const STICKERS = {
@@ -55,7 +54,7 @@ function Statement() {
       {STATEMENT.map((t, i) => {
         const on = i < lit ? "is-lit" : "";
         if (typeof t === "string") {
-          const glue = t === "," || t === ".";
+          const glue = t === "," || t === "." || t === ":";
           return (
             <Fragment key={i}>
               {i > 0 && !glue && " "}
@@ -97,20 +96,26 @@ export default function About() {
 
         <div className="bio">
           <Reveal className="bio__text">
-            <div className="label">Main bio</div>
-            {PROFILE.about.map((p) => (
-              <p key={p.slice(0, 20)}>{p}</p>
+            <div className="label">About</div>
+            {PROFILE.bio.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
             ))}
-            <dl className="facts">
-              <div>
-                <dt>Education</dt>
-                <dd>{PROFILE.education}</dd>
-              </div>
-              <div>
-                <dt>Languages</dt>
-                <dd>{PROFILE.languages}</dd>
-              </div>
-            </dl>
+
+            <div className="label label--spaced">Education</div>
+            <ol className="timeline">
+              {PROFILE.education.map((e) => (
+                <li key={e.what}>
+                  <span className="mono muted">{e.when}</span>
+                  <strong>{e.what}</strong>
+                  <span>{e.where}</span>
+                </li>
+              ))}
+            </ol>
+            <ul className="ticks">
+              {PROFILE.collegeHighlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal className="bio__side" delay={0.15}>
@@ -118,16 +123,26 @@ export default function About() {
               <img src={images.headshot} alt="Chirag Ravishankar at the Golden Gate Bridge" />
               <figcaption>it's me ✌️</figcaption>
             </figure>
-            <div className="widget">
-              {STATS.map((s) => (
-                <div key={s.label} className="widget__stat">
-                  <strong>
-                    <Stat value={s.value} />
-                  </strong>
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </div>
+            <dl className="now">
+              <div>
+                <dt>Based in</dt>
+                <dd>{PROFILE.location}</dd>
+              </div>
+              <div>
+                <dt>Studying</dt>
+                <dd>Management of Technology, NYU Tandon</dd>
+              </div>
+              <div>
+                <dt>Building</dt>
+                <dd>
+                  <a href="#building">Buransh</a>, AI booking for hotels
+                </dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>{PROFILE.languages}</dd>
+              </div>
+            </dl>
           </Reveal>
         </div>
       </div>

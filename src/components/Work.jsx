@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import Stat from "./Stat";
-import { EXPERIENCE, SKILLS } from "../data";
+import { EXPERIENCE, EARLIER_ROLES, MARQUEE } from "../data";
 import { ArrowUpRight } from "../icons";
 
 function WorkWindow({ exp, onClose }) {
@@ -35,10 +35,10 @@ function WorkWindow({ exp, onClose }) {
             <div>
               <h3 id="window-title">{exp.company}</h3>
               <div className="window__role">{exp.role}</div>
-              <div className="mono muted">{exp.location} · {exp.period}</div>
+              <div className="mono muted">{exp.period}</div>
             </div>
           </div>
-          <span className="pill">{exp.category}</span>
+          <p className="window__about">{exp.about}</p>
           <ul className="highlights">
             {exp.highlights.map((h) => (
               <li key={h}>{h}</li>
@@ -70,10 +70,10 @@ export default function Work() {
     <section className="section work" id="work">
       <div className="wrap">
         <Reveal className="section__head">
-          <div className="label">Dive into my work</div>
+          <div className="label">Experience</div>
           <h2>Where I've made impact</h2>
           <p className="lede">
-            From scaling Web3 communities to leading cross-functional marketing teams. Open any role for the full story.
+            Five years marketing blockchain and payments infrastructure. Open any role for the full story.
           </p>
         </Reveal>
 
@@ -96,12 +96,25 @@ export default function Work() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="earlier">
+          <div className="label">Also</div>
+          <ul>
+            {EARLIER_ROLES.map((r) => (
+              <li key={r.role}>
+                <strong>{r.role}</strong>
+                <span>{r.note}</span>
+                <span className="mono muted">{r.when}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
 
-      <div className="marquee" aria-label="Expertise">
+      <div className="marquee" aria-label="What I do">
         <div className="marquee__track">
-          {[...SKILLS, ...SKILLS].map((s, i) => (
-            <span key={i} className="marquee__item" aria-hidden={i >= SKILLS.length}>
+          {[...MARQUEE, ...MARQUEE].map((s, i) => (
+            <span key={i} className="marquee__item" aria-hidden={i >= MARQUEE.length}>
               {s}
               <span className="marquee__star" aria-hidden="true">✦</span>
             </span>

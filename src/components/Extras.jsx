@@ -1,23 +1,25 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
-import { PROFILE, SPEAKING, BEYOND } from "../data";
+import { PROFILE, SKILLS, BEYOND } from "../data";
 import { InstagramIcon, CopyIcon, CheckIcon, XIcon, TelegramIcon, LinkedInIcon, ArrowUpRight } from "../icons";
 
-export function Speaking() {
+export function Skills() {
   return (
-    <section className="section" id="speaking">
+    <section className="section skills" id="skills">
       <div className="wrap">
         <Reveal className="section__head">
-          <div className="label">On stage & advising</div>
-          <h2>Speaking & advisory</h2>
+          <div className="label">Skills &amp; tools</div>
+          <h2>What I bring to a team</h2>
         </Reveal>
-        <div className="stickers">
-          {SPEAKING.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08} className="sticker-card" style={{ "--tint": s.tint, "--tilt": `${[-1.5, 1, -0.8][i]}deg` }}>
-              <span className="sticker-card__emoji" aria-hidden="true">{s.emoji}</span>
-              <span className="mono muted">{s.kicker}</span>
-              <h3>{s.title}</h3>
-              <p>{s.description}</p>
+        <div className="skillsets">
+          {Object.entries(SKILLS).map(([group, items], i) => (
+            <Reveal key={group} className="skillset" delay={i * 0.06}>
+              <h3>{group}</h3>
+              <ul>
+                {items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
             </Reveal>
           ))}
         </div>
@@ -63,7 +65,7 @@ export function Beyond() {
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [message, setMessage] = useState(
-    "Hi Chirag,\n\nI'd love to chat about growing our community and brand. Are you free for a call this week?\n\n"
+    "Hi Chirag,\n\nI'd love to talk about go-to-market for what we're building. Are you free for a call this week?\n\n"
   );
   const subject = "Let's work together";
 
@@ -83,8 +85,22 @@ export function Contact() {
     <section className="section contact" id="contact">
       <div className="wrap">
         <Reveal className="section__head section__head--center">
-          <div className="label">Let's work together</div>
-          <h2>Got a community to grow?</h2>
+          <div className="label">Let's talk</div>
+          <h2>Building something at the frontier?</h2>
+        </Reveal>
+
+        <Reveal className="looking">
+          <span className="looking__dot" aria-hidden="true" />
+          <div>
+            <strong>{PROFILE.lookingFor.title}</strong>
+            <p>{PROFILE.lookingFor.text}</p>
+            <p className="muted">Good at: {PROFILE.lookingFor.goodAt}</p>
+            <div className="looking__fits">
+              {PROFILE.lookingFor.fits.map((f) => (
+                <span key={f} className="pill">{f}</span>
+              ))}
+            </div>
+          </div>
         </Reveal>
 
         <Reveal className="mail">
@@ -113,6 +129,7 @@ export function Contact() {
               <a href={PROFILE.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon size={18} /></a>
               <a href={PROFILE.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X"><XIcon size={17} /></a>
               <a href={PROFILE.socials.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram"><TelegramIcon size={18} /></a>
+              <a href={PROFILE.socials.buransh} target="_blank" rel="noopener noreferrer" aria-label="Buransh" className="mail__buransh">✿</a>
               <a href={PROFILE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><InstagramIcon size={18} /></a>
             </div>
             <a className="button" href={href}>
@@ -128,7 +145,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer">
-      <span>© {new Date().getFullYear()} Chirag Ravishankar</span>
+      <span>© {new Date().getFullYear()} Chirag Ravishankar · {PROFILE.location}</span>
       <a href="#top">Back to desktop ↑</a>
     </footer>
   );

@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "../hooks";
 
 const LINES = [
-  "CHIRAG/OS 1.0",
-  "> boot growth-engine",
-  "community: 600K+ online",
-  "scheduling posts via AI... done",
-  "events booked: 400+ / 15 countries",
-  "> ship the next campaign",
+  "CHIRAG/OS 2.0 · new york",
+  "> whoami",
+  "gtm · community · founder",
+  "> status",
+  "building buransh (ai hotel booking)",
+  "studying @ nyu tandon",
+  "> ship the next launch",
 ];
 
 export default function Terminal() {
